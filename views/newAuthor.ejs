@@ -1,0 +1,69 @@
+<%- include("partials/header", { title: "Add New Author" }) %>
+
+<section class="crud-panel">
+  <div class="crud-header">
+    <h1>Add New Author</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="/">Back Home</a>
+  </div>
+
+  <% if (typeof message != "undefined") { %>
+    <h3 class="message"><%= message %></h3>
+  <% } %>
+
+  <form class="form-grid" method="POST" action="/author/new">
+    <label>
+      First Name:
+      <input type="text" name="fName" required>
+    </label>
+
+    <label>
+      Last Name:
+      <input type="text" name="lName" required>
+    </label>
+
+    <label>
+      Date of Birth:
+      <input type="date" name="birthDate" required>
+    </label>
+
+    <label>
+      Date of Death:
+      <input type="date" name="dateOfDeath">
+    </label>
+
+    <label>
+      Birth Place / Country:
+      <input type="text" name="country" required>
+    </label>
+
+    <label>
+      Sex:
+      <select name="sex" required>
+        <option value="">Select</option>
+        <option value="M">M</option>
+        <option value="F">F</option>
+      </select>
+    </label>
+
+    <label>
+      Profession:
+      <input type="text" name="profession" required>
+    </label>
+
+    <label>
+      Portrait URL:
+      <input type="text" name="portrait" required>
+    </label>
+
+    <label class="full-width">
+      Bio:
+      <textarea name="biography" rows="6" required></textarea>
+    </label>
+
+    <div class="full-width form-actions">
+      <button class="btn btn-success" type="submit">Add Author</button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

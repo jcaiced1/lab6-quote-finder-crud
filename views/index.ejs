@@ -1,0 +1,63 @@
+<%- include("partials/header", { title: "Quote Finder" }) %>
+
+<section class="home-stage">
+  <h1>Famous Quotes Search</h1>
+
+  <div class="finder-card">
+    <h2>Quote Finder</h2>
+    <form class="search-row" action="/searchByKeyword">
+      <label>
+        Keyword:
+        <input type="text" name="keyword" required>
+      </label>
+      <button type="submit" class="btn btn-primary">Search by Keyword</button>
+    </form>
+
+    <form class="search-row" action="/searchByAuthor">
+      <label>
+        Author:
+        <select name="authorId" required>
+          <% for (author of authors) { %>
+            <option value="<%= author.authorId %>"><%= author.firstName %> <%= author.lastName %></option>
+          <% } %>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">Search by Author</button>
+    </form>
+
+    <form class="search-row" action="/searchByCategory">
+      <label>
+        Category:
+        <select name="category" required>
+          <% for (category of categories) { %>
+            <option value="<%= category.category %>"><%= category.category %></option>
+          <% } %>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">Search by Category</button>
+    </form>
+
+    <form class="search-row" action="/searchByLikes">
+      <label>
+        Likes:
+        <div class="likes-range">
+          <input type="number" name="minLikes" min="0" placeholder="Min" required>
+          <input type="number" name="maxLikes" min="0" placeholder="Max" required>
+        </div>
+      </label>
+      <button type="submit" class="btn btn-primary">Search by Likes</button>
+    </form>
+  </div>
+
+  <aside class="admin-links">
+    <h2>Admin Section</h2>
+    <div class="admin-grid">
+      <a class="btn btn-warning" href="/authors">Display Authors</a>
+      <a class="btn btn-success" href="/author/new">Add Authors</a>
+      <a class="btn btn-warning" href="/quotes">Display Quotes</a>
+      <a class="btn btn-success" href="/quote/new">Add Quotes</a>
+    </div>
+  </aside>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,45 @@
+<%- include("partials/header", { title: "Add New Quote" }) %>
+
+<section class="crud-panel">
+  <div class="crud-header">
+    <h1>Add New Quote</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="/">Back Home</a>
+  </div>
+
+  <% if (typeof message != "undefined") { %>
+    <h3 class="message"><%= message %></h3>
+  <% } %>
+
+  <form class="form-grid" method="POST" action="/quote/new">
+    <label class="full-width">
+      Quote:
+      <textarea name="quote" rows="5" required></textarea>
+    </label>
+
+    <label>
+      Author:
+      <select name="authorId" required>
+        <option value="">Select Author</option>
+        <% for (i = 0; i < authors.length; i++) { %>
+          <option value="<%=authors[i].authorId%>"><%=authors[i].firstName%> <%=authors[i].lastName%></option>
+        <% } %>
+      </select>
+    </label>
+
+    <label>
+      Category:
+      <input type="text" name="category" required>
+    </label>
+
+    <label>
+      Likes:
+      <input type="number" name="likes" min="0" value="0" required>
+    </label>
+
+    <div class="full-width form-actions">
+      <button class="btn btn-success" type="submit">Add Quote</button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

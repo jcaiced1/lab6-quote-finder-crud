@@ -1,0 +1,50 @@
+<%- include("partials/header", { title: "Update/Delete Quotes" }) %>
+
+<section class="crud-panel">
+  <div class="crud-header">
+    <h1>Updating &amp; Deleting Quotes</h1>
+    <div class="crud-actions">
+      <a class="btn btn-outline-secondary btn-sm" href="/">Back Home</a>
+      <a class="btn btn-success btn-sm" href="/quote/new">Add Quote</a>
+    </div>
+  </div>
+
+  <div class="quote-table">
+    <% for (i = 0; i < quotes.length; i++) { %>
+      <div class="quote-row">
+        <div class="quote-copy">
+          <strong>"<%=quotes[i].quote%>"</strong>
+          <p>
+            <a href="#" class="author-link" id="<%= quotes[i].authorId %>"><%=quotes[i].firstName%> <%=quotes[i].lastName%></a>
+            | <%=quotes[i].category%> | <%=quotes[i].likes%> likes
+          </p>
+        </div>
+        <div class="quote-actions">
+          <a class="list-link edit-link" href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+          <a class="list-link delete-link" href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="authorModalLabel">Author Information</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="authorInfo"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/scripts.js"></script>
+
+<%- include("partials/footer") %>

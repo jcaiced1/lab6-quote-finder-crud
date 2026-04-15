@@ -1,0 +1,66 @@
+<%- include("partials/header", { title: "Updating Author Data" }) %>
+
+<section class="crud-panel">
+  <div class="crud-header">
+    <h1>Updating Author Data</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="/authors">Back to Authors</a>
+  </div>
+
+  <form class="form-grid" method="POST" action="/author/edit">
+    <input type="hidden" name="authorId" value="<%=authorInfo[0].authorId%>">
+
+    <label>
+      First Name:
+      <input type="text" name="fName" value="<%=authorInfo[0].firstName%>" required>
+    </label>
+
+    <label>
+      Last Name:
+      <input type="text" name="lName" value="<%=authorInfo[0].lastName%>" required>
+    </label>
+
+    <label>
+      Date of Birth:
+      <input type="date" name="dob" value="<%=authorInfo[0].dobISO%>" required>
+    </label>
+
+    <label>
+      Date of Death:
+      <input type="date" name="dod" value="<%=authorInfo[0].dodISO%>">
+    </label>
+
+    <label>
+      Birth Place / Country:
+      <input type="text" name="country" value="<%=authorInfo[0].country%>" required>
+    </label>
+
+    <label>
+      Sex:
+      <select name="sex" required>
+        <option value="M" <%= authorInfo[0].sex == "M" ? "selected" : "" %>>M</option>
+        <option value="F" <%= authorInfo[0].sex == "F" ? "selected" : "" %>>F</option>
+      </select>
+    </label>
+
+    <label>
+      Profession:
+      <input type="text" name="profession" value="<%=authorInfo[0].profession%>" required>
+    </label>
+
+    <label>
+      Portrait URL:
+      <input type="text" name="portrait" value="<%=authorInfo[0].portrait%>" required>
+    </label>
+
+    <label class="full-width">
+      Bio:
+      <textarea name="biography" rows="6" required><%=authorInfo[0].biography%></textarea>
+    </label>
+
+    <div class="full-width form-actions">
+      <button class="btn btn-success" type="submit">Update Author</button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

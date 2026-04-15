@@ -1,0 +1,27 @@
+<%- include("partials/header", { title: "Update/Delete Authors" }) %>
+
+<section class="crud-panel">
+  <div class="crud-header">
+    <h1>Updating &amp; Deleting Authors</h1>
+    <div class="crud-actions">
+      <a class="btn btn-outline-secondary btn-sm" href="/">Back Home</a>
+      <a class="btn btn-success btn-sm" href="/author/new">Add Author</a>
+    </div>
+  </div>
+
+  <div class="list-stack">
+    <% for (i = 0; i < authors.length; i++) { %>
+      <div class="list-row">
+        <img class="author-thumb" src="<%= authors[i].portrait %>" alt="<%= authors[i].firstName %> <%= authors[i].lastName %>">
+        <div class="author-summary">
+          <strong><%=authors[i].firstName%> <%=authors[i].lastName%></strong>
+          <span><%=authors[i].profession%> | <%=authors[i].country%></span>
+        </div>
+        <a class="list-link edit-link" href="/author/edit?authorId=<%=authors[i].authorId%>">UPDATE</a>
+        <a class="list-link delete-link" href="/author/delete?authorId=<%=authors[i].authorId%>">DELETE</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

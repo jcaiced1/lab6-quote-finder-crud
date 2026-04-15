@@ -1,0 +1,44 @@
+<%- include("partials/header", { title: "Updating Quote Data" }) %>
+
+<section class="crud-panel">
+  <div class="crud-header">
+    <h1>Updating Quote Data</h1>
+    <a class="btn btn-outline-secondary btn-sm" href="/quotes">Back to Quotes</a>
+  </div>
+
+  <form class="form-grid" method="POST" action="/quote/edit">
+    <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+
+    <label class="full-width">
+      Quote:
+      <textarea name="quote" rows="5" required><%=quoteInfo[0].quote%></textarea>
+    </label>
+
+    <label>
+      Author:
+      <select name="authorId" required>
+        <% for (i = 0; i < authors.length; i++) { %>
+          <option value="<%=authors[i].authorId%>" <%= Number(quoteInfo[0].authorId) === Number(authors[i].authorId) ? "selected" : "" %>>
+            <%=authors[i].firstName%> <%=authors[i].lastName%>
+          </option>
+        <% } %>
+      </select>
+    </label>
+
+    <label>
+      Category:
+      <input type="text" name="category" value="<%=quoteInfo[0].category%>" required>
+    </label>
+
+    <label>
+      Likes:
+      <input type="number" name="likes" min="0" value="<%=quoteInfo[0].likes%>" required>
+    </label>
+
+    <div class="full-width form-actions">
+      <button class="btn btn-success" type="submit">Update Quote</button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

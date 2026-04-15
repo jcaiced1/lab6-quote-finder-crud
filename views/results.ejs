@@ -1,0 +1,42 @@
+<%- include("partials/header", { title: "Quotes Found" }) %>
+
+<section class="results-stage">
+  <div class="results-panel">
+  <h1>Quotes Found</h1>
+
+  <% for (i of quotes) { %>
+    <article class="result-item">
+      <div class="quote-line"><%= i.quote %></div>
+      <em>
+        <a href="#" class="author-link" id="<%= i.authorId %>">
+          -<%= i.firstName %> <%= i.lastName %>
+        </a>
+      </em>
+    </article>
+  <% } %>
+
+  <% if (!quotes.length) { %>
+    <p>No quotes found.</p>
+  <% } %>
+  </div>
+</section>
+
+<div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="authorModalLabel">Author Information</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="authorInfo"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/scripts.js"></script>
+<%- include("partials/footer") %>
